@@ -2,17 +2,20 @@ version: '3.8'
 
 services:
   frontend:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile
     ports:
       # - 80:3000 # Maps port 80 on the host to port 3000 in the container
-      - "5173:5173"
+      - "4173:4173"
     volumes:
       - .:/app
       - /app/node_modules
     # Optional: If you need to set environment variables
     environment:
-      # - NODE_ENV=production
+      - NODE_ENV=production
       - CHOKIDAR_USEPOLLING=true
+    restart: unless-stopped
 
 # services:
 #   frontend:

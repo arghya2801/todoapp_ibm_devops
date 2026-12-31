@@ -1,1 +1,164 @@
 @import "tailwindcss";
+
+@custom-variant dark (&:where([data-dark], [data-dark] *));
+
+:root {
+  --bg: #ffffff;
+  --side: #fcfaf8;
+  --raised: #ffffff;
+  --ink: #202020;
+  --soft: #595959;
+  --muted: #707070;
+  --line: #ececec;
+  --hover: #0000000a;
+  --sel: #00000012;
+  --accent: #cf3f31;
+  --on-accent: #ffffff;
+  --accent-ink: #b8351f;
+  --accent-bg: #ffefe5;
+  --token: #ffe2d1;
+  --late: #cc3a2b;
+  --today: #057f25;
+  --tomorrow: #a35200;
+  --week: #692fc2;
+  --p1: #d1453b;
+  --p2: #cf6b00;
+  --p3: #246fe0;
+  --p4: #8c8c8c;
+  --shadow: 0 0 0 1px #0000000d, 0 8px 28px #00000024;
+  color-scheme: light;
+}
+
+[data-theme="kale"] { --side: #f5f8f2; --accent: #4a7a35; --accent-ink: #3c652b; --accent-bg: #e3eedb; --token: #d5e6ca; }
+[data-theme="blueberry"] { --side: #f4f8fc; --accent: #2a67b0; --accent-ink: #225591; --accent-bg: #deebf8; --token: #cfe1f5; }
+[data-theme="lavender"] { --side: #f9f6fc; --accent: #7c4bb3; --accent-ink: #683c99; --accent-bg: #ede3f7; --token: #e1d2f1; }
+[data-theme="tangerine"] { --side: #fef8f0; --accent: #b85c00; --accent-ink: #994c00; --accent-bg: #ffebd0; --token: #ffdfb5; }
+
+[data-dark] {
+  --bg: #1e1e1e;
+  --side: #262626;
+  --raised: #2a2a2a;
+  --ink: #ececec;
+  --soft: #bdbdbd;
+  --muted: #a0a0a0;
+  --line: #383838;
+  --hover: #ffffff0f;
+  --sel: #ffffff1a;
+  --accent: #c94032;
+  --accent-ink: #ff9a8a;
+  --accent-bg: #3d2a27;
+  --token: #5c3129;
+  --late: #ff7d6e;
+  --today: #4fbf67;
+  --tomorrow: #f0a04b;
+  --week: #b794f0;
+  --p1: #ff7066;
+  --p2: #ff9a14;
+  --p3: #5297ff;
+  --p4: #8f8f8f;
+  --shadow: 0 0 0 1px #ffffff14, 0 8px 28px #00000080;
+  color-scheme: dark;
+}
+
+[data-theme="midnight"] { --bg: #141a24; --side: #1a2230; --raised: #202a3a; --line: #2c384b; --accent: #3d72c4; --accent-ink: #8db8ff; --accent-bg: #243a5c; --token: #2c4a78; }
+
+[data-theme="catppuccin-latte"] { --bg: #eff1f5; --side: #e6e9ef; --raised: #ffffff; --ink: #4c4f69; --red: #d20f39; --peach: #fe640b; --green: #40a02b; --blue: #1e66f5; --purple: #8839ef; --accent: #8839ef; --on-accent: #ffffff; }
+[data-theme="catppuccin-frappe"] { --bg: #303446; --side: #292c3c; --raised: #414559; --ink: #c6d0f5; --red: #e78284; --peach: #ef9f76; --green: #a6d189; --blue: #8caaee; --purple: #ca9ee6; --accent: #ca9ee6; --on-accent: #232634; }
+[data-theme="catppuccin-macchiato"] { --bg: #24273a; --side: #1e2030; --raised: #363a4f; --ink: #cad3f5; --red: #ed8796; --peach: #f5a97f; --green: #a6da95; --blue: #8aadf4; --purple: #c6a0f6; --accent: #c6a0f6; --on-accent: #181926; }
+[data-theme="catppuccin-mocha"] { --bg: #1e1e2e; --side: #181825; --raised: #313244; --ink: #cdd6f4; --red: #f38ba8; --peach: #fab387; --green: #a6e3a1; --blue: #89b4fa; --purple: #cba6f7; --accent: #cba6f7; --on-accent: #11111b; }
+[data-theme="rose-pine"] { --bg: #191724; --side: #1f1d2e; --raised: #26233a; --ink: #e0def4; --red: #eb6f92; --peach: #f6c177; --green: #9ccfd8; --blue: #3e8fb0; --purple: #c4a7e7; --accent: #ebbcba; --on-accent: #191724; }
+[data-theme="rose-pine-moon"] { --bg: #232136; --side: #2a273f; --raised: #393552; --ink: #e0def4; --red: #eb6f92; --peach: #f6c177; --green: #9ccfd8; --blue: #3e8fb0; --purple: #c4a7e7; --accent: #ea9a97; --on-accent: #232136; }
+[data-theme="rose-pine-dawn"] { --bg: #faf4ed; --side: #f2e9e1; --raised: #fffaf3; --ink: #575279; --red: #b4637a; --peach: #ea9d34; --green: #56949f; --blue: #286983; --purple: #907aa9; --accent: #a8586e; --on-accent: #ffffff; }
+[data-theme^="catppuccin"], [data-theme^="rose-pine"] {
+  --keep: 100%;
+  --shade: #000000;
+  --soft: color-mix(in srgb, var(--ink) 92%, var(--bg));
+  --muted: color-mix(in srgb, var(--ink) 84%, var(--bg));
+  --line: color-mix(in srgb, var(--ink) 14%, var(--bg));
+  --hover: color-mix(in srgb, var(--ink) 7%, transparent);
+  --sel: color-mix(in srgb, var(--ink) 12%, transparent);
+  --accent-ink: color-mix(in srgb, var(--accent) var(--keep), var(--shade));
+  --accent-bg: color-mix(in srgb, var(--accent) 10%, var(--bg));
+  --token: color-mix(in srgb, var(--accent) 18%, var(--raised));
+  --late: color-mix(in srgb, var(--red) var(--keep), var(--shade));
+  --today: color-mix(in srgb, var(--green) var(--keep), var(--shade));
+  --tomorrow: color-mix(in srgb, var(--peach) var(--keep), var(--shade));
+  --week: color-mix(in srgb, var(--purple) var(--keep), var(--shade));
+  --p1: var(--red);
+  --p2: var(--peach);
+  --p3: var(--blue);
+  --p4: color-mix(in srgb, var(--ink) 60%, var(--bg));
+}
+[data-theme="catppuccin-latte"], [data-theme="rose-pine-dawn"] { --keep: 58%; --late: color-mix(in srgb, var(--red) 84%, #000000); --accent-ink: color-mix(in srgb, var(--accent) 92%, #000000); --muted: color-mix(in srgb, var(--ink) 88%, var(--bg)); --soft: var(--ink); }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-side: var(--side);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-soft: var(--soft);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-hover: var(--hover);
+  --color-sel: var(--sel);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-bg: var(--accent-bg);
+  --color-late: var(--late);
+  --color-today: var(--today);
+  --color-tomorrow: var(--tomorrow);
+  --color-week: var(--week);
+  --shadow-pop: var(--shadow);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body { background: var(--bg); color: var(--ink); font-size: 13px; line-height: 1.4; overflow: hidden; user-select: none; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; opacity: .45; }
+  input, textarea, [data-selectable] { user-select: text; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  input:focus-visible, textarea:focus-visible { outline: none; }
+  dialog { color: inherit; }
+  dialog::backdrop { background: #00000059; }
+  [popover] { inset: auto; margin: 0; color: inherit; border: 0; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--ink) 18%, transparent); border-radius: 9px; border: 2px solid transparent; background-clip: content-box; }
+}
+
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-[5px] px-2.5 h-7 font-semibold text-[13px] whitespace-nowrap; }
+@utility btn-main { @apply btn bg-accent text-on-accent hover:brightness-90; }
+@utility btn-plain { @apply btn bg-hover text-ink hover:brightness-95; }
+@utility icon-btn { @apply inline-flex items-center justify-center rounded-[5px] size-6 text-muted hover:bg-hover hover:text-ink shrink-0; }
+@utility chip { @apply inline-flex items-center gap-1.5 rounded-[5px] border border-line h-6 px-1.5 text-xs text-soft hover:bg-hover whitespace-nowrap; }
+@utility menu-row { @apply flex w-full items-center gap-2 rounded-[5px] px-2 min-h-7 text-left text-[13px] hover:bg-hover focus-visible:bg-hover; }
+@utility field { @apply w-full rounded-[5px] border border-line bg-bg px-2 h-8 text-[13px] focus:border-muted; }
+
+.hl { color: transparent; }
+.hl mark { color: transparent; background: var(--token); border-radius: 3px; box-shadow: 0 0 0 1.5px var(--token); }
+
+.check { --c: var(--p4); color: var(--c); border: 1.5px solid var(--c); background: color-mix(in srgb, var(--c) 10%, transparent); }
+.check { position: relative; }
+.check::after { content: ""; position: absolute; inset: -6px; }
+.check svg { opacity: 0; }
+.check:hover svg { opacity: 1; }
+.check[aria-checked="true"] { background: var(--c); color: var(--bg); }
+.check[aria-checked="true"] svg { opacity: 1; }
+
+[data-drop="before"] { box-shadow: 0 -2px 0 var(--accent); }
+[data-drop="after"] { box-shadow: 0 2px 0 var(--accent); }
+[data-drop="child"] { box-shadow: 0 2px 0 var(--accent); clip-path: inset(0 0 -2px 26px); }
+[data-drop="in"] { background: var(--accent-bg); }
+
+main [data-task].relative { content-visibility: auto; contain-intrinsic-size: auto 28px; overflow-clip-margin: 48px; }
+
+.reveal { opacity: 0; }
+.group\/row:hover .reveal, .group\/row:focus-within .reveal, .reveal:focus-within, .reveal[data-open] { opacity: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .leaving { opacity: 0; transition: opacity .22s ease-out; }
+  .toast { animation: rise .16s ease-out; }
+  @keyframes rise { from { transform: translateY(12px); opacity: 0; } }
+}

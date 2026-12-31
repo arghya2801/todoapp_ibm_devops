@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Per-user MSI: installs to %LOCALAPPDATA%\Programs\Task Manager with no admin prompt. Built by build.ps1. -->
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Task Manager" Language="1033" Version="$(var.Version)"
+           Manufacturer="Arghya Chakrabarty" UpgradeCode="8E24AF53-A472-48AF-BD29-CD734DE4A1FD">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" InstallPrivileges="limited" />
+    <MajorUpgrade DowngradeErrorMessage="A newer Task Manager is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="App.ico" SourceFile="$(var.Icon)" />
+    <Property Id="ARPPRODUCTICON" Value="App.ico" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="ProgramsDir" Name="Programs">
+          <Directory Id="INSTALLDIR" Name="Task Manager" />
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder" />
+      <Directory Id="DesktopFolder" />
+    </Directory>
+
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="App" Guid="BB329BD8-7DDF-4D62-A52B-400811CC34DB">
+        <File Id="AppExe" Name="TaskManager.exe" Source="$(var.Exe)" />
+        <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Task Manager" Target="[#AppExe]" WorkingDirectory="INSTALLDIR" />
+        <Shortcut Id="Desktop" Directory="DesktopFolder" Name="Task Manager" Target="[#AppExe]" WorkingDirectory="INSTALLDIR" />
+        <RemoveFolder Id="RemoveInstallDir" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDir" On="uninstall" />
+        <RegistryValue Root="HKCU" Key="Software\Task Manager" Name="installed" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <Feature Id="Main" Title="Task Manager">
+      <ComponentRef Id="App" />
+    </Feature>
+  </Product>
+</Wix>
